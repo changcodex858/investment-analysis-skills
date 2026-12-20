@@ -1,0 +1,4 @@
+interface:
+  display_name: "股票平台与量价观察"
+  short_description: "按用户的均线平台、量价、修复率与波段衰竭观察法分析和筛选股票"
+  default_prompt: "用 $stock-platform-scout 按我的均线平台法筛选候选股票，区分待突破、已突破和向下破位，列出反证。"

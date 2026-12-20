@@ -8,8 +8,8 @@ from pathlib import Path
 
 
 def recovery(h, l, r, c):
-    if not all(map(math.isfinite, (h, l, r, c))) or h <= l or r < c:
-        raise ValueError("Require finite H > L and R >= C from the same recovery window.")
+    if not all(map(math.isfinite, (h, l, r, c))) or not (h > l > 0 and r >= l and 0 < c <= r):
+        raise ValueError("Require finite H>L>0, R>=L and 0<C<=R from the same window.")
     return {"peak_recovery": (r-l)/(h-l), "current_recovery": (c-l)/(h-l),
             "midpoint_minus_R": (h+l)/2-r}
 
